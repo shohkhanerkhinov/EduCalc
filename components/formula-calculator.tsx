@@ -22,6 +22,7 @@ interface Formula {
   formula: string
   variables: Variable[]
   calculate: (values: Record<string, number>) => string
+  getCalculationSteps?: (values: Record<string, number>) => string[]
 }
 
 interface FormulaCalculatorProps {
@@ -41,16 +42,17 @@ export function FormulaCalculator({ formula, onBack, subject }: FormulaCalculato
 
   const [result, setResult] = useState<string>("")
   const [error, setError] = useState<string>("")
+  const [calculationSteps, setCalculationSteps] = useState<string[]>([])
 
   const handleInputChange = (name: string, value: string) => {
     setValues((prev) => ({ ...prev, [name]: value }))
     setError("")
     setResult("")
+    setCalculationSteps([])
   }
 
   const handleCalculate = () => {
     try {
-      // Validate all inputs
       const numericValues: Record<string, number> = {}
       for (const variable of formula.variables) {
         const value = values[variable.name]
@@ -66,9 +68,14 @@ export function FormulaCalculator({ formula, onBack, subject }: FormulaCalculato
         numericValues[variable.name] = numValue
       }
 
-      // Calculate result
       const calculationResult = formula.calculate(numericValues)
       setResult(calculationResult)
+
+      if (formula.getCalculationSteps) {
+        const steps = formula.getCalculationSteps(numericValues)
+        setCalculationSteps(steps)
+      }
+
       setError("")
     } catch (err) {
       setError("Hisoblashda xatolik yuz berdi")
@@ -83,6 +90,7 @@ export function FormulaCalculator({ formula, onBack, subject }: FormulaCalculato
     setValues(resetValues)
     setResult("")
     setError("")
+    setCalculationSteps([])
   }
 
   return (
@@ -155,7 +163,6 @@ export function FormulaCalculator({ formula, onBack, subject }: FormulaCalculato
                   <CardDescription>Qiymatlarni kiriting va natijani oling</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {/* Input Fields */}
                   {formula.variables.map((variable) => (
                     <div key={variable.name} className="space-y-2">
                       <Label htmlFor={variable.name} className="text-sm font-medium text-foreground">
@@ -173,7 +180,6 @@ export function FormulaCalculator({ formula, onBack, subject }: FormulaCalculato
                     </div>
                   ))}
 
-                  {/* Action Buttons */}
                   <div className="flex gap-3 pt-4">
                     <Button onClick={handleCalculate} className="flex-1">
                       <Calculator className="h-4 w-4 mr-2" />
@@ -186,6 +192,29 @@ export function FormulaCalculator({ formula, onBack, subject }: FormulaCalculato
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Calculation Steps */}
+              {calculationSteps.length > 0 && (
+                <Card className="border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/30">
+                  <CardHeader>
+                    <CardTitle className="text-lg text-foreground">Hisoblash jarayoni</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-2">
+                      {calculationSteps.map((step, index) => (
+                        <div key={index} className="bg-background/50 rounded-lg p-3">
+                          <div className="flex items-start gap-3">
+                            <div className="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                              {index + 1}
+                            </div>
+                            <div className="font-mono text-sm text-foreground">{step}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
 
               {/* Result */}
               {result && (
