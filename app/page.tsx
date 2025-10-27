@@ -3,12 +3,14 @@
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Calculator, BookOpen, Atom, ArrowRight } from "lucide-react"
+import { Calculator, BookOpen, Atom, ArrowRight, Lightbulb } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { MathSection } from "@/components/math-section"
 import { PhysicsSection } from "@/components/physics-section"
+import { IndependentWorkSection } from "@/components/independent-work-section"
 
 export default function HomePage() {
-  const [activeSection, setActiveSection] = useState<"home" | "math" | "physics">("home")
+  const [activeSection, setActiveSection] = useState<"home" | "math" | "physics" | "independent">("home")
 
   if (activeSection === "math") {
     return <MathSection onBack={() => setActiveSection("home")} />
@@ -16,6 +18,10 @@ export default function HomePage() {
 
   if (activeSection === "physics") {
     return <PhysicsSection onBack={() => setActiveSection("home")} />
+  }
+
+  if (activeSection === "independent") {
+    return <IndependentWorkSection onBack={() => setActiveSection("home")} />
   }
 
   return (
@@ -38,6 +44,7 @@ export default function HomePage() {
               <Button variant="ghost" className="text-muted-foreground hover:text-foreground">
                 Yordam
               </Button>
+              <ThemeToggle />
             </nav>
           </div>
         </div>
@@ -56,7 +63,7 @@ export default function HomePage() {
           </p>
 
           {/* Subject Cards */}
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <Card
               className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 hover:border-primary/20"
               onClick={() => setActiveSection("math")}
@@ -89,6 +96,27 @@ export default function HomePage() {
                 <CardTitle className="text-2xl text-foreground">Fizika</CardTitle>
                 <CardDescription className="text-muted-foreground">
                   Mexanika, termodinamika va elektr formulalari
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="text-center">
+                <Button className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  Boshlash
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card
+              className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 hover:border-primary/20"
+              onClick={() => setActiveSection("independent")}
+            >
+              <CardHeader className="text-center pb-4">
+                <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                  <Lightbulb className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle className="text-2xl text-foreground">Mustaqil ish</CardTitle>
+                <CardDescription className="text-muted-foreground">
+                  Aniq integral va boshqa mustaqil masalalar
                 </CardDescription>
               </CardHeader>
               <CardContent className="text-center">
@@ -137,7 +165,7 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="py-8 px-4 border-t border-border">
         <div className="container mx-auto text-center">
-          <p className="text-muted-foreground">© 2024 EduCalc. Barcha huquqlar himoyalangan.</p>
+          <p className="text-muted-foreground">© 2025 EduCalc. Barcha huquqlar himoyalangan.</p>
         </div>
       </footer>
     </div>

@@ -347,6 +347,136 @@ const physicsFormulas = [
       ]
     },
   },
+  {
+    id: "schrodinger-equation",
+    name: "Shredinger tenglamasi",
+    description: "Kvant mexanikada zarrachaning to'lqin funksiyasi",
+    formula: "iℏ ∂ψ/∂t = Ĥψ (soddalashtirilgan: E = ℏω)",
+    variables: [
+      { name: "hbar", label: "Plank doimiysi (ℏ), J·s", type: "number" as const, defaultValue: 1.054571817e-34 },
+      { name: "omega", label: "Burchak chastotasi (ω), rad/s", type: "number" as const },
+    ],
+    calculate: (values: Record<string, number>) => {
+      const { hbar, omega } = values
+      const E = hbar * omega
+      return `E = ${E.toExponential(4)} J (Energiya)`
+    },
+    getCalculationSteps: (values: Record<string, number>) => {
+      const { hbar, omega } = values
+      return [
+        `Shredinger tenglamasi: iℏ ∂ψ/∂t = Ĥψ`,
+        `Soddalashtirilgan shakl: E = ℏω`,
+        `E = ${hbar.toExponential(3)} J·s × ${omega} rad/s`,
+        `E = ${(hbar * omega).toExponential(4)} J`,
+        `Bu zarrachaning kvant energiyasi`,
+      ]
+    },
+  },
+  {
+    id: "dirac-equation",
+    name: "Dirak tenglamasi",
+    description: "Fermionlar (elektron, kvark) uchun relyativistik tenglama",
+    formula: "(iℏγᵘ∂ᵤ - mc)ψ = 0 (soddalashtirilgan: E² = (pc)² + (mc²)²)",
+    variables: [
+      { name: "p", label: "Impuls (p), kg·m/s", type: "number" as const },
+      { name: "m", label: "Massa (m), kg", type: "number" as const },
+      { name: "c", label: "Yorug'lik tezligi (c), m/s", type: "number" as const, defaultValue: 299792458 },
+    ],
+    calculate: (values: Record<string, number>) => {
+      const { p, m, c } = values
+      const E = Math.sqrt((p * c) ** 2 + (m * c * c) ** 2)
+      return `E = ${E.toExponential(4)} J (Relyativistik energiya)`
+    },
+    getCalculationSteps: (values: Record<string, number>) => {
+      const { p, m, c } = values
+      return [
+        `Dirak tenglamasi: (iℏγᵘ∂ᵤ - mc)ψ = 0`,
+        `Energiya-impuls munosabati: E² = (pc)² + (mc²)²`,
+        `E² = (${p} × ${c})² + (${m} × ${c}²)²`,
+        `E² = ${((p * c) ** 2).toExponential(4)} + ${((m * c * c) ** 2).toExponential(4)}`,
+        `E = √(${((p * c) ** 2 + (m * c * c) ** 2).toExponential(4)})`,
+        `E = ${Math.sqrt((p * c) ** 2 + (m * c * c) ** 2).toExponential(4)} J`,
+      ]
+    },
+  },
+  {
+    id: "navier-stokes",
+    name: "Navye-Stoks tenglamasi",
+    description: "Suyuqlik va gazlarning harakati (soddalashtirilgan)",
+    formula: "ρ(∂v/∂t + v·∇v) = -∇p + μ∇²v + f (sodda: Δp = ρgh)",
+    variables: [
+      { name: "rho", label: "Zichlik (ρ), kg/m³", type: "number" as const },
+      { name: "g", label: "Gravitatsiya (g), m/s²", type: "number" as const, defaultValue: 9.81 },
+      { name: "h", label: "Balandlik (h), metr", type: "number" as const },
+    ],
+    calculate: (values: Record<string, number>) => {
+      const { rho, g, h } = values
+      const deltaP = rho * g * h
+      return `Δp = ${deltaP.toFixed(4)} Pa (Bosim farqi)`
+    },
+    getCalculationSteps: (values: Record<string, number>) => {
+      const { rho, g, h } = values
+      return [
+        `To'liq Navye-Stoks: ρ(∂v/∂t + v·∇v) = -∇p + μ∇²v + f`,
+        `Soddalashtirilgan (gidrostatik bosim): Δp = ρgh`,
+        `Δp = ${rho} kg/m³ × ${g} m/s² × ${h} m`,
+        `Δp = ${(rho * g * h).toFixed(4)} Pa`,
+        `Bu suyuqlik ustunining bosimi`,
+      ]
+    },
+  },
+  {
+    id: "einstein-field-equations",
+    name: "Eynshteynning maydon tenglamalari",
+    description: "Umumiy nisbiylik nazariyasi (soddalashtirilgan)",
+    formula: "Gᵤᵥ + Λgᵤᵥ = (8πG/c⁴)Tᵤᵥ (sodda: Rs = 2GM/c²)",
+    variables: [
+      { name: "G", label: "Gravitatsiya doimiysi (G)", type: "number" as const, defaultValue: 6.674e-11 },
+      { name: "M", label: "Massa (M), kg", type: "number" as const },
+      { name: "c", label: "Yorug'lik tezligi (c), m/s", type: "number" as const, defaultValue: 299792458 },
+    ],
+    calculate: (values: Record<string, number>) => {
+      const { G, M, c } = values
+      const Rs = (2 * G * M) / (c * c)
+      return `Rs = ${Rs.toExponential(4)} m (Shvartsshild radiusi)`
+    },
+    getCalculationSteps: (values: Record<string, number>) => {
+      const { G, M, c } = values
+      return [
+        `Eynshteyn tenglamalari: Gᵤᵥ + Λgᵤᵥ = (8πG/c⁴)Tᵤᵥ`,
+        `Shvartsshild radiusi (qora tuynuk): Rs = 2GM/c²`,
+        `Rs = 2 × ${G.toExponential(3)} × ${M} / (${c})²`,
+        `Rs = ${(2 * G * M).toExponential(4)} / ${(c * c).toExponential(4)}`,
+        `Rs = ${((2 * G * M) / (c * c)).toExponential(4)} m`,
+        `Bu massaning qora tuynukka aylanish radiusi`,
+      ]
+    },
+  },
+  {
+    id: "standard-model-lagrangian",
+    name: "Standart Model Lagranjiani",
+    description: "Zarralar fizikasi va kuchlar nazariyasi (soddalashtirilgan)",
+    formula: "ℒ = ℒgauge + ℒfermion + ℒHiggs + ℒYukawa (sodda: E = hf)",
+    variables: [
+      { name: "h", label: "Plank doimiysi (h), J·s", type: "number" as const, defaultValue: 6.62607015e-34 },
+      { name: "f", label: "Chastota (f), Hz", type: "number" as const },
+    ],
+    calculate: (values: Record<string, number>) => {
+      const { h, f } = values
+      const E = h * f
+      return `E = ${E.toExponential(4)} J (Foton energiyasi)`
+    },
+    getCalculationSteps: (values: Record<string, number>) => {
+      const { h, f } = values
+      return [
+        `Standart Model: ℒ = ℒgauge + ℒfermion + ℒHiggs + ℒYukawa`,
+        `Soddalashtirilgan (foton energiyasi): E = hf`,
+        `E = ${h.toExponential(3)} J·s × ${f} Hz`,
+        `E = ${(h * f).toExponential(4)} J`,
+        `Bu kvant maydon nazariyasining asosi`,
+      ]
+    },
+  },
 ]
 
 export function PhysicsSection({ onBack }: PhysicsSectionProps) {
